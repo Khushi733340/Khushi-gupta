@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing:border-box ;
+        }
+        body{
+            background: #000;
+            color: #fff;
+        }
+        .header{
+            width: 100%;
+            height: 100vh;
+            background-image:url(image.png);
+            background-size: cover;
+            background-position: center;
+            padding: 10px 8%;
+            position: relative;
+        }
+        nav{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+
+        .logo{
+            width: 150px;
+            cursor: pointer;
+        }
+
+        nav button{
+            border: 0;
+            outline: 0;
+            background: red;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 12px;
+            border-radius: 4px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .header-content{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .header-content h1{
+            font-size:60px;
+            line-height: 60px;
+            font-weight: 600;
+            max-width: 650px;
+        }
+
+        .header-content h3{
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .Email-signup{
+            background: #fff;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .email-signup input{
+            margin-left: 20px;
+        }
+
+         .Email-signup button{
+            background: red;
+            border: 0;
+            outline: 0;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 15px 30px;
+         }
+
+         h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .trending-container {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+    }
+
+    .card {
+      position: relative;
+      width: 160px;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+     .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .rank {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .title {
+      margin-top: 8px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .trending-container::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #2b2b3c, #1d1d2e);
+      border-radius: 16px;
+      padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #ccc;
+    }
+
+    .icon {
+      font-size: 2rem;
+      margin-top: 15px;
+    }
+
+    .tv::before  { content: "🖥️"; }
+    .download::before { content: "⬇️"; }
+    .watch::before  { content: "🔦"; }
+    .kids::before   { content: "🎲"; }
+
+    .faq{
+      padding: 10px 12%;
+      text-align: center;
+      font-size: medium;
+    }
+
+    .faq h2{
+      font-weight: 500;
+      font-size: 40px;
+    }
+
+    .khushi{
+      margin: 60px auto;
+      width: 100%;
+      max-width: 750px;
+
+    }
+
+    .khushi li{
+      width: 100%;
+      padding: 5px;
+    }
+
+    .khushi li label{
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      font-size: medium;
+      font-weight: 500;
+      background: #303030;
+      cursor: pointer;
+      margin-bottom: 2px;
+      position: relative;
+    }
+
+    label::after{
+      content: '+';
+      font-size: medium;
+      position: absolute;
+      right: 20px;
+    }
+
+    input[type="radio"]{
+      display: none;
+    }
+
+    .khushi .content{
+      background: #303030;
+      text-align: left;
+      padding: 0 20px;
+      max-height:0 ;
+      overflow: hidden;
+    }
+
+    .faq .Email-signup{
+      max-width: 600px;
+      margin: 20px auto 60px;
+    }
+
+    .faq small{
+      font-size: 13px;
+    }
+    .footer{
+      padding: 50px 15% 10px;
+      border-top: 6px solid #fff;
+      color: grey;
+    }
+
+    .footer h2{
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 30px;
+    }
+
+    .footer .col{
+      flex-basis: 25%;
+       flex-grow: 1;
+      margin-bottom: 20px;
+    }
+
+    .footer .col a{
+       display: block;
+       text-decoration: none;
+       color: grey;
+       font-size: 14px;
+       margin-bottom: 10px;
+    }
+
+    .footer .row {
+      align-items: flex-end;
+      padding: 10px 0;
+    }
+    </style>
+</head>
+<body>
+    <div class="header">
+     <nav>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQeRoc_BhrP-jahuwf0Hrxe48LiP6DiHWiiw&s" class="logo" alt="">
+        <div>
+            <button class="language">English</button>
+            <button>Sign in</button>
+        </div>
+     </nav>
+     <div class="header-content">
+        <h1><b>Unlimited Movies,TV <br>shows and more</b></h1>
+        <h3>Starts at &#8377 149. Cancel at any time</h3>
+        <p>Ready to watch? Enter your email to create or restart your membership.</p>
+        <form class="Email-signup">
+           <input type="email" placeholder="Email Address">
+        <button type="submit">Get Started</button>
+        </form>
+       
+
+     </div>
+    </div>
+
+
+    <h2>Trending Now</h2>
+
+    <div class="trending-container">
+        <div class="card">
+            <span class="rank">1</span>
+            <img src="https://m.media-amazon.com/images/M/MV5BNTEyYjI2NjEtMjU1Ni00Yzc1LWFmZTQtNmQzM2FhYzE2MjNlXkEyXkFqcGc@._V1_.jpg" alt="">
+            <div class="title">Saiyyara</div>
+        </div>
+        <div class="card">
+            <span class="rank">2</span>
+           <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/82/Raid_2_poster.jpg/250px-Raid_2_poster.jpg" alt="">
+           <div class="title">Raid 2</div>
+        </div>
+        <div class="card">
+            <span class="rank">3</span>
+            <img src="https://upload.wikimedia.org/wikipedia/en/3/38/Squid_Game_season_2_poster.png" alt="">
+            <div class="title">Squid Game</div>
+        </div>
+        <div class="card">
+            <span class="rank">4</span>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVhtO56rtvCyHZI3QnZA0cQRULLFheMowF7w&s" alt="">
+            <div class="title">The Great Indian Kapil Show</div>
+
+        </div>
+        <div class="card">
+          <span class="rank">5</span>
+          <img src="https://m.media-amazon.com/images/M/MV5BMDMyZjFmZTctNDAxYi00MWM3LWJiYmItM2VhNWZiM2IwNjNlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="">
+           <div class="title">Chhaava</div>
+        </div>
+    </div>
+    
+    <div class="container">
+    <h1>More reasons to join</h1>
+    <div class="cards">
+
+      <div class="card">
+        <h2>Enjoy on your TV</h2>
+        <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+        <div class="icon tv"></div>
+      </div>
+
+      <div class="card">
+        <h2>Download your shows to watch offline</h2>
+        <p>Save your favourites easily and always have something to watch.</p>
+        <div class="icon download"></div>
+      </div>
+
+      <div class="card">
+        <h2>Watch everywhere</h2>
+        <p>Stream unlimited movies and TV shows on your phone, tablet, laptop and TV.</p>
+        <div class="icon watch"></div>
+      </div>
+
+      <div class="card">
+        <h2>Create profiles for kids</h2>
+        <p>Send kids on adventures with their favourite characters in a space made just for them — free with your membership.</p>
+        <div class="icon kids"></div>
+      </div>
+
+    </div>
+  </div>
+   <div class="faq">
+    <h2>Frequently asked question</h2>
+    <ul class="khushi">
+      <li>
+        <input type="radio"  name="khushi" id="first">
+        <label for="first">What is Netflix?</label>
+        <div class="content">
+          <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Soluta natus ducimus nihil, beatae ipsa maxime atque rerum reprehenderit provident quas?</p>
+        </div>
+      </li>
+      <li>
+        <input type="radio"  name="khushi" id="second">
+        <label for="second">How much does Netflix cost? </label>
+        <div class="content">
+          <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fugiat at natus culpa doloremque architecto pariatur nihil nesciunt facere ex libero.</p>
+        </div>
+      </li>
+      <li>
+        <input type="radio"  name="khushi" id="third">
+        <label for="third">Where can i watch?</label>
+        <div class="content">
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fugiat at natus culpa doloremque architecto pariatur nihil nesciunt facere ex libero.</p>
+
+        </div>
+      </li>
+      <li>
+        <input type="radio"  name="khushi" id="fourth">
+        <label for="fourth">How do i cancel?</label>
+        <div class="content">
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fugiat at natus culpa doloremque architecto pariatur nihil nesciunt facere ex libero.</p>
+
+        </div>
+      </li>
+      <li>
+        <input type="radio"  name="khushi" id="fifth">
+        <label for="fifth">What can i watch on Netflix?</label>
+        <div class="content">
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fugiat at natus culpa doloremque architecto pariatur nihil nesciunt facere ex libero.</p>
+
+        </div>
+      </li>
+      <li>
+        <input type="radio"  name="khushi" id="sixth">
+        <label for="sixth">Is Netflix good for kids?</label>
+        <div class="content">
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fugiat at natus culpa doloremque architecto pariatur nihil nesciunt facere ex libero.</p>
+
+        </div>
+      </li>
+    </ul>
+       <small></small> Ready to watch? Enter your email to create or restart your membership.</small>
+       <form class="Email-signup">
+           <input type="email" placeholder="Email Address">
+        <button type="submit">Get Started</button>
+        </form>
+   </div>
+   <div class="footer">
+    <h2>Questions? call 963-008-866-910</h2>
+    <div class="row">
+      <div class="col">
+        <a href="#">FAQ</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Privacy</a>
+        <a href="#">Speed Test</a>
+      </div>
+      <div class="col">
+        <a href="#">Help Centre</a>
+        <a href="#">Jobs</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Legal Notices</a>
+      </div>
+      <div class="col">
+        <a href="#">Account</a>
+        <a href="#">Ways to watch</a>
+        <a href="#">Corporate information</a>
+        <a href="#">Only on netflix</a>
+      </div>
+      <div class="col">
+        <a href="#">Media Centre</a>
+        <a href="#">Terms of use</a>
+        <a href="#">Contact us</a>
+      </div>
+    </div>
+   </div>
+</body>
+</html>
